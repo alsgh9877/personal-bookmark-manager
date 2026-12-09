@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal AI OS — 북마크·관심사 관리 모듈</title>
+  <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">BM</div>
+      <div>
+        <h1 class="brand-title">Personal AI OS — 북마크·관심사 관리 모듈</h1>
+        <div class="brand-sub">Raindrop.io HTML · CSV · JSON 로컬 오프라인 분석 및 주간 요약</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-primary" id="btn-open-import">파일 가져오기</button>
+      <button type="button" class="btn" id="btn-open-export">Personal AI OS JSON 내보내기</button>
+      <button type="button" class="btn" id="btn-toggle-theme" title="라이트/다크 테마 전환">테마</button>
+    </div>
+  </header>
+
+  <div class="safety-banner" role="status">
+    <div>
+      <strong>읽기 전용 안전 모드</strong> — 브라우저 로컬 메모리에서만 처리되며 원본 파일 및 외부 서비스 원장을 변경하거나 자동 삭제하지 않습니다.
+    </div>
+    <div class="safety-pills">
+      <span class="pill pill-safe">서버·외부 API 미사용</span>
+      <span class="pill pill-safe">AI 모델 호출 없음</span>
+      <span class="pill pill-safe">자동 삭제 금지</span>
+      <span class="pill" id="dataset-mode-pill">합성 데이터 로드됨</span>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Tabs -->
+  <nav class="mobile-tabs" aria-label="모바일 메뉴" id="mobile-nav"></nav>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="사이드바 내비게이션">
+      <section class="panel">
+        <h2 class="panel-title">워크스페이스</h2>
+        <div class="nav-list" id="desktop-nav"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">관심사 분류</h2>
+        <div class="cat-filter-list" id="sidebar-categories"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">합성 데이터 빠른 로드</h2>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button type="button" class="btn btn-sm" data-sample="all">전체 통합 (HTML+CSV+JSON)</button>
+          <button type="button" class="btn btn-sm" data-sample="html">Raindrop HTML 샘플</button>
+          <button type="button" class="btn btn-sm" data-sample="csv">Raindrop CSV 샘플</button>
+          <button type="button" class="btn btn-sm" data-sample="json">Raindrop JSON 샘플</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-local">로컬 상태 초기화</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" aria-live="polite"></main>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="modal-import" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="import-modal-title">북마크 파일 가져오기 (HTML · CSV · JSON)</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-import">닫기</button>
+      </div>
+      <p style="margin-top:0; color:var(--text-muted); font-size:13.5px;">
+        Raindrop.io 공식 내보내기 파일(Netscape HTML, CSV, JSON 백업) 또는 Personal AI OS JSON 파일을 선택하거나 아래 영역으로 드래그하세요.
+        파일은 브라우저 내부에서만 파싱되며 외부로 전송되지 않습니다.
+      </p>
+      <div class="dropzone" id="file-dropzone" tabindex="0">
+        <p style="margin:0 0 8px; font-weight:700;">여기에 .html, .csv, .json 파일을 드래그하거나 클릭하세요</p>
+        <p style="margin:0; font-size:12.5px; color:var(--text-subtle);">여러 파일을 동시에 불러와 URL 중복 탐지를 수행할 수 있습니다.</p>
+        <input type="file" id="file-input" accept=".html,.htm,.csv,.json" multiple hidden>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap;">
+        <label style="font-size:13px; display:flex; align-items:center; gap:6px;">
+          <input type="radio" name="import-mode" value="replace" checked> 현재 세션 교체
+        </label>
+        <label style="font-size:13px; display:flex; align-items:center; gap:6px;">
+          <input type="radio" name="import-mode" value="append"> 기존 목록에 병합 (중복 탐지 유지)
+        </label>
+      </div>
+      <div id="import-log" style="margin-top:12px; font-size:13px; color:var(--text-muted);"></div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="modal-export" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="export-modal-title">Personal AI OS JSON 내보내기</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-export">닫기</button>
+      </div>
+      <p style="margin-top:0; color:var(--text-muted); font-size:13.5px;">
+        스키마 <code>personal-ai-os.bookmarks.v1</code> 형식으로 정규화된 북마크, 중복 그룹 리포트, 사용자 정의 분류 규칙, 관심사별 주간 요약을 내보냅니다.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-download-json">JSON 파일 다운로드</button>
+        <button type="button" class="btn" id="btn-copy-json">클립보드 복사</button>
+      </div>
+      <pre class="code-preview" id="export-json-preview"></pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Zero-server UMD scripts -->
+  <script defer src="src/js/url-normalizer.js"></script>
+  <script defer src="src/js/parsers.js"></script>
+  <script defer src="src/js/classifier.js"></script>
+  <script defer src="src/js/digest-exporter.js"></script>
+  <script defer src="src/js/sample-data.js"></script>
+  <script defer src="src/js/app.js"></script>
+</body>
+</html>

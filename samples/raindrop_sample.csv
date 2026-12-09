@@ -1,0 +1,9 @@
+id,title,note,excerpt,url,folder,tags,created,cover,highlights,favorite
+1001,"한반도 청동기 취락의 QGIS 가시권 및 입지 분석 방법론 (중복 수집본)","이메일 뉴스레터와 웹 클리퍼에서 중복 저장됨","QGIS 기반 고고학 공간분석 튜토리얼","https://www.archaeology.example.org/reports/bronze-age-gis-2026/","고고학 / 공간분석","고고학, GIS, 공간분석",2026-12-07T09:15:00.000Z,,,true
+1002,"2026 하반기 데이터·프론트엔드 직무 포트폴리오 체크리스트","핵심 프로젝트 3개 구조화 참고","문제 정의부터 테스트 결과까지 제시하는 이력서 및 포트폴리오 가이드","https://career.example.kr/guides/portfolio-checklist-2026?fbclid=IwAR0abc123","취업 / 포트폴리오","취업, 포트폴리오, 이력서",2026-12-06T11:30:00.000Z,,,false
+1003,"기술 면접 시스템 설계 질문 정리 (로컬 데이터 파이프라인)","면접 전 복습 필수","오프라인 우선 설계와 스키마 버전 관리 질문 모음","https://jobs.example.com/interview/system-design-notes","취업 / 면접준비","취업, 면접, 시스템설계",2026-06-15T08:00:00.000Z,,,false
+1004,"글로벌 인덱스 ETF 자산배분과 리밸런싱 주기 비교","분기별 리밸런싱 세금 영향 확인","주식·채권 비중별 변동성과 장기 수익률 백테스트 요약","https://finance.example.org/etf-rebalancing-study?utm_source=twitter","투자 / 자산배분","투자, ETF, 자산배분, 리밸런싱",2026-12-05T14:20:00.000Z,,,true
+1005,"전자공시(DART) 재무제표 핵심 지표 체크리스트","영업현금흐름과 부채비율 기준","초보 투자자를 위한 손익계산서·현금흐름표 읽기","https://dart.example.kr/guide/financial-statements","투자 / 기업분석","투자, 재무제표, 기업분석",2026-04-10T06:45:00.000Z,,,false
+1006,"서버 없이 동작하는 Local-First 웹 애플리케이션 설계 패턴","URL 중복 탐지 테스트용 CSV 레코드","브라우저 로컬 스토리지와 JSON 익스포트 패턴","http://www.web.dev/articles/local-first-patterns/#summary","개발 / 아키텍처","로컬퍼스트, 오프라인, JSON",2026-12-08T03:00:00.000Z,,,false
+1007,"주말 30분 밀프렙: 고단백 한식 반찬 5가지 레시피","장보기 목록 참고","평일 식단 관리를 위한 저염 반찬 준비 루틴","https://life.example.kr/recipes/korean-meal-prep-5","생활 / 요리","생활, 요리, 레시피, 식단",2026-12-04T19:10:00.000Z,,,false
+1008,"수면 위생과 아침 집중력 루틴 정리","장기 미확인 — 주말에 읽기","카페인 컷오프 시간과 조도 조절 기반 수면 개선 가이드","https://health.example.org/sleep-hygiene-routine","생활 / 건강","생활, 건강, 수면, 루틴",2025-11-20T22:00:00.000Z,,,false

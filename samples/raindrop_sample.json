@@ -1,0 +1,111 @@
+{
+  "source": "raindrop-synthetic-backup",
+  "exportedAt": "2026-12-09T09:00:00.000Z",
+  "items": [
+    {
+      "_id": 2001,
+      "title": "방사성탄소연대(C14) 보정곡선 IntCal20 실무 적용 노트",
+      "link": "https://archaeology.example.org/c14-intcal20-notes",
+      "collection": {
+        "title": "고고학 / 연대측정"
+      },
+      "tags": [
+        "고고학",
+        "방사성탄소",
+        "연대측정"
+      ],
+      "created": "2026-12-08T10:00:00.000Z",
+      "note": "OxCal 모델링 시 시료 맥락 주의사항 정리",
+      "excerpt": "IntCal20 보정 곡선과 베이지안 층위 모델링 기초",
+      "important": true
+    },
+    {
+      "_id": 2002,
+      "title": "오픈소스 정적 웹 모듈을 위한 무의존 테스트 패턴 (Node Test Runner)",
+      "link": "https://nodejs.example.org/guides/zero-dep-testing?gclid=test999",
+      "collection": {
+        "title": "개발 / 테스트"
+      },
+      "tags": [
+        "개발",
+        "테스트",
+        "JavaScript",
+        "Node.js"
+      ],
+      "created": "2026-12-09T01:30:00.000Z",
+      "note": "외부 패키지 없이 node:assert로 단위 테스트 구성",
+      "excerpt": "Node.js 내장 테스트 러너를 활용한 빠른 회귀 검증",
+      "important": false
+    },
+    {
+      "_id": 2003,
+      "title": "학술 논문 인용 그래프 분석과 핵심 선행연구 탐색법",
+      "link": "https://research.example.edu/citation-graph-methods",
+      "collection": {
+        "title": "연구 / 논문탐색"
+      },
+      "tags": [
+        "연구",
+        "논문",
+        "인용분석"
+      ],
+      "created": "2026-07-02T15:00:00.000Z",
+      "note": "장기 미확인 논문 탐색 가이드",
+      "excerpt": "초기 문헌 조사 단계에서 핵심 논문을 놓치지 않는 방법",
+      "important": false
+    },
+    {
+      "_id": 2004,
+      "title": "ISA·연금저축 계좌 세액공제 및 절세 한도 정리 (2026)",
+      "link": "https://finance.example.org/etf-rebalancing-study?utm_medium=social&ref=home",
+      "collection": {
+        "title": "투자 / 절세"
+      },
+      "tags": [
+        "투자",
+        "ISA",
+        "연금",
+        "세금"
+      ],
+      "created": "2026-12-06T16:40:00.000Z",
+      "note": "기존 자산배분 아티클 URL 중복 케이스 테스트용",
+      "excerpt": "중복 URL 정규화 시 태그 병합 제안 확인용 합성 항목",
+      "important": false
+    },
+    {
+      "_id": 2005,
+      "title": "경력 기술서 STAR 기법 작성 예시 및 성과 정량화 팁",
+      "link": "https://career.example.kr/star-method-examples",
+      "collection": {
+        "title": "취업 / 이력서"
+      },
+      "tags": [
+        "취업",
+        "이력서",
+        "경력기술서"
+      ],
+      "created": "2026-12-07T13:15:00.000Z",
+      "note": "프로젝트 수치화 표현 모음",
+      "excerpt": "상황-과제-행동-결과 구조로 임팩트를 명확히 전달하기",
+      "important": true
+    },
+    {
+      "_id": 2006,
+      "title": "미니멀 데스크 셋업 및 디지털 파일 정리 주간 루틴",
+      "link": "https://life.example.kr/digital-declutter-routine",
+      "collection": {
+        "title": "생활 / 정리"
+      },
+      "tags": [
+        "생활",
+        "정리",
+        "생산성",
+        "루틴"
+      ],
+      "created": "2026-05-18T12:00:00.000Z",
+      "note": "매주 일요일 15분 북마크/다운로드 폴더 점검",
+      "excerpt": "디지털 피로도를 줄이는 로컬 파일 관리 습관",
+      "important": false
+    }
+  ]
+}
